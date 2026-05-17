@@ -1,0 +1,4 @@
+# file: D:\Offer Booking\backend\app\services\service_service.py
+# hypothesis_version: 6.151.9
+
+[100, 6371, 'Listing published', 'amenities', 'created_at', 'description', 'extra_data', 'general', 'image_url', 'max_guests', 'photos', 'price_per_night', 'room_type', 'rooms', 'service_id', 'service_type', 'total_rooms']

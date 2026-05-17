@@ -1,0 +1,4 @@
+# file: D:\Offer Booking\backend\app\routes\upload.py
+# hypothesis_version: 6.151.9
+
+['.jpg', '/photo', 'upload.jpg', 'url']

@@ -1,0 +1,4 @@
+# file: D:\Offer Booking\backend\app\services\payment_gateway_service.py
+# hypothesis_version: 6.151.9
+
+[100, 400, 502, 503, 'INR', 'Offer Booking', 'amount', 'amount_paise', 'bank_redirect', 'booking_id', 'card_checkout', 'currency', 'description', 'error', 'gateway', 'id', 'key_id', 'merchant_name', 'mock', 'mock_key_id', 'notes', 'order_id', 'payment_method', 'provider', 'razorpay', 'receipt', 'upi_collect', 'utf-8']

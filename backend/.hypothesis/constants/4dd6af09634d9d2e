@@ -1,0 +1,4 @@
+# file: D:\Offer Booking\backend\app\api\v1\notifications.py
+# hypothesis_version: 6.151.9
+
+[400, 404, '/fcm-token', '/list', '/mark-all-read', '/mark-read', '/notifications', '/settings', '/{notification_id}', 'FCM token updated', 'Notification deleted', 'body', 'booking_updates', 'created_at', 'data', 'email_notifications', 'fcm_token', 'id', 'ids', 'is_read', 'items', 'marketing_emails', 'message', 'notification_ids', 'notification_type', 'notifications', 'offers_and_deals', 'push_notifications', 'read_at', 'success', 'title', 'total', 'unread_count']

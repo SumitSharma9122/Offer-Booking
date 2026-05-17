@@ -1,0 +1,4 @@
+# file: D:\Offer Booking\backend\app\routes\service.py
+# hypothesis_version: 6.151.9
+
+[4.4, 4.7, 28.628, 28.7006, 77.204, 77.3649, 143, 404, 3200, 48000, '/', '/{service_id}/reject', '05:00 PM', '08:00 AM', '12:00 PM', '2026-05-11T09:30:00Z', '2026-05-15T14:00:00Z', '9810012456', '9899123400', 'Breakfast', 'CSAT', 'Delhi', 'GS Prelims', 'Mains Answer Writing', 'Manual Upload', 'Merit Path Education', 'New Delhi', 'New Service', 'Noida', 'Parking', 'Room Service', 'Service not found', 'Uttar Pradesh', 'WiFi', 'address', 'amenities', 'batch_timings', 'category', 'check_in', 'city', 'coaching', 'created_at', 'data', 'description', 'extra_fields', 'hotel', 'id', 'images', 'is_active', 'is_approved', 'latitude', 'longitude', 'price', 'rating', 'review_count', 'service', 'state', 'status', 'success', 'test_series', 'title', 'vendor_blue_orchid', 'vendor_id', 'vendor_manual', 'vendor_merit_path', 'vendor_name', 'vendor_phone']

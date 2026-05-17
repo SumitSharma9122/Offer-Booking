@@ -1,0 +1,4 @@
+# file: C:\Users\Sumit\AppData\Roaming\Python\Python312\site-packages\sqlalchemy\dialects\mysql\mysqlconnector.py
+# hypothesis_version: 6.151.9
+
+[2006, 2013, 2014, 2045, 2048, 2055, ' % ', 'AUTOCOMMIT', 'READ COMMITTED', 'READ UNCOMMITTED', 'REPEATABLE READ', 'SERIALIZABLE', '__version__', 'allow_local_infile', 'autocommit', 'buffered', 'client_flags', 'compress', 'connect_timeout', 'connection_timeout', 'consume_results', 'force_ipv6', 'format', 'get_warnings', 'mysqlconnector', 'pool_reset_session', 'pool_size', 'raise_on_warnings', 'raw', 'ssl_verify_cert', 'use_pure', 'use_unicode', 'user']

@@ -1,0 +1,4 @@
+# file: C:\Users\Sumit\AppData\Roaming\Python\Python312\site-packages\sqlalchemy\dialects\mysql\types.py
+# hypothesis_version: 6.151.9
+
+['BIGINT', 'BIT', 'CHAR', 'DATETIME', 'DECIMAL', 'DOUBLE', 'FLOAT', 'INTEGER', 'LONGBLOB', 'LONGTEXT', 'MEDIUMBLOB', 'MEDIUMINT', 'MEDIUMTEXT', 'NCHAR', 'NUMERIC', 'NVARCHAR', 'REAL', 'SMALLINT', 'TEXT', 'TIME', 'TIMESTAMP', 'TINYBLOB', 'TINYINT', 'TINYTEXT', 'VARCHAR', 'YEAR', 'collate', 'collation', 'national']

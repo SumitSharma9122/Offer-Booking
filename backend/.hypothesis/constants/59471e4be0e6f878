@@ -1,0 +1,4 @@
+# file: D:\Offer Booking\backend\app\main.py
+# hypothesis_version: 6.151.9
+
+['*', '/', '/api/v1/auth', '/api/v1/bookings', '/api/v1/services', '/api/v1/upload', '1.0.0', 'Authentication', 'Bookings', 'ServiceHub API', 'Services', 'Upload', 'message', 'ok', 'status']

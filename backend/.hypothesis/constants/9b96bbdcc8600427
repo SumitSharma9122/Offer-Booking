@@ -1,0 +1,4 @@
+# file: C:\Users\Sumit\AppData\Roaming\Python\Python312\site-packages\sqlalchemy\dialects\mysql\aiomysql.py
+# hypothesis_version: 6.151.9
+
+['BINARY', 'Binary', 'DATETIME', 'DataError', 'DatabaseError', 'Error', 'IntegrityError', 'InterfaceError', 'InternalError', 'NUMBER', 'NotSupportedError', 'OperationalError', 'ProgrammingError', 'STRING', 'TIMESTAMP', 'Warning', '_adapt_connection', '_connection', '_cursor', '_execute_mutex', '_rows', 'aiomysql', 'async_creator_fn', 'async_fallback', 'await_', 'db', 'dbapi', 'format', 'not connected', 'pymysql', 'user']

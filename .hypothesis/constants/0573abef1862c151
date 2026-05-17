@@ -1,0 +1,4 @@
+# file: C:\Users\Sumit\Offer Booking\backend\app\services\booking_service.py
+# hypothesis_version: 6.151.9
+
+[0.0, 0.18, 5000.0, '%Y%m%d%H%M%S', ',', '-', '09:00', '10:00', '11:00', '12:00', '14:00', '15:00', '16:00', '17:00', 'INR', 'Service', 'amount', 'available', 'booking_type', 'cancelled', 'confirmed', 'end_date', 'gateway', 'guest_details', 'item_id', 'item_name', 'paid', 'payment_method', 'pending', 'service_id', 'special_requests', 'start_date', 'time', '₹']

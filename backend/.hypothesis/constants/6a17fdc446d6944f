@@ -1,0 +1,4 @@
+# file: D:\Offer Booking\backend\app\models\service.py
+# hypothesis_version: 6.151.9
+
+[0.0, 100, 200, 255, 500, '12:00', '14:00', 'Booking', 'CASCADE', 'CoachingInstitute', 'Doctor', 'English', 'Hotel', 'India', 'Review', 'Room', 'Service', 'User', 'all, delete-orphan', 'available_rooms >= 0', 'coaching_institute', 'coaching_institutes', 'doctor', 'doctors', 'hotel', 'hotels', 'hotels.id', 'max_guests >= 1', 'pending', 'price_per_night >= 0', 'reviews', 'rooms', 'service', 'services', 'services.id', 'total_reviews >= 0', 'total_rooms >= 1', 'users.id']

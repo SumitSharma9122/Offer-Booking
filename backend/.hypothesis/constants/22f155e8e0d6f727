@@ -1,0 +1,4 @@
+# file: D:\Offer Booking\backend\app\api\v1\bookings.py
+# hypothesis_version: 6.151.9
+
+[100, 404, '/', '/my-bookings', '/verify-availability', '/{booking_id}', '/{booking_id}/cancel', 'Booking not found', 'available', 'data', 'id', 'success']

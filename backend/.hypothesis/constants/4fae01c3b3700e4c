@@ -1,0 +1,4 @@
+# file: C:\Users\Sumit\Offer Booking\backend\app\models\booking.py
+# hypothesis_version: 6.151.9
+
+[0.0, 100, 200, 'Booking', 'INR', 'Payment', 'Service', 'User', 'booking', 'bookings', 'bookings.id', 'payment', 'payments', 'pending', 'services.id', 'users.id']

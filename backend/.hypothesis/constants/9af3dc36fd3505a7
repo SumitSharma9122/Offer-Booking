@@ -1,0 +1,4 @@
+# file: C:\Users\Sumit\Offer Booking\backend\app\core\security.py
+# hypothesis_version: 6.151.9
+
+['Bearer', 'WWW-Authenticate', 'access', 'auto', 'bcrypt', 'exp', 'refresh', 'sub', 'type']

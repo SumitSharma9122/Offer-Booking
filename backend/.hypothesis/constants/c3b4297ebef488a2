@@ -1,0 +1,4 @@
+# file: D:\Offer Booking\backend\app\routes\booking.py
+# hypothesis_version: 6.151.9
+
+[7552.0, 404, '/', '/{booking_id}', '2026-05-10T10:00:00Z', '2026-05-24T12:00:00Z', '2026-05-26T10:00:00Z', '9876543210', 'Booking not found', 'Guest User', 'Rahul Sharma', 'Service not found', 'amount', 'booking_date', 'cancelled', 'check_in', 'check_out', 'confirmed', 'data', 'id', 'paid', 'payment_status', 'service_id', 'service_title', 'status', 'success', 'title', 'user_id', 'user_name', 'user_phone', 'usr_customer_demo']

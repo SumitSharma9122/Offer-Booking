@@ -1,0 +1,4 @@
+# file: D:\Offer Booking\backend\app\core\security.py
+# hypothesis_version: 6.151.9
+
+['$2', 'Bearer', 'WWW-Authenticate', 'access', 'exp', 'refresh', 'sub', 'type', 'utf-8']

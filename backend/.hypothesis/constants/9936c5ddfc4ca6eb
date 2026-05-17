@@ -1,0 +1,4 @@
+# file: D:\Offer Booking\backend\app\core\config.py
+# hypothesis_version: 6.151.9
+
+[100, 587, 1024, '*', ',', '1', '1.0.0', 'ALGORITHM', 'ALLOWED_EXTENSIONS', 'ALLOWED_HOSTS', 'ALLOWED_ORIGINS', 'APP_NAME', 'APP_VERSION', 'DATABASE_URL', 'DEBUG', 'DEFAULT_PAGE_SIZE', 'GOOGLE_CLIENT_IDS', 'GOOGLE_HOSTED_DOMAIN', 'GOOGLE_WEB_CLIENT_ID', 'HS256', 'MAX_FILE_SIZE', 'MAX_PAGE_SIZE', 'RAZORPAY_KEY_ID', 'RAZORPAY_KEY_SECRET', 'REDIS_URL', 'SECRET_KEY', 'SMTP_PASSWORD', 'SMTP_PORT', 'SMTP_SERVER', 'SMTP_USERNAME', 'STRIPE_SECRET_KEY', 'UPLOAD_DIR', 'doc', 'docx', 'gif', 'jpeg', 'jpg', 'on', 'pdf', 'png', 'smtp.gmail.com', 'true', 'uploads', 'yes']

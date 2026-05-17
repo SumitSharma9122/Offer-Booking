@@ -1,0 +1,4 @@
+# file: D:\Offer Booking\backend\app\routes\auth.py
+# hypothesis_version: 6.151.9
+
+[400, 401, '/login', '/me', '/register', '2026-05-01T09:00:00Z', '2026-05-02T09:00:00Z', '2026-05-03T09:00:00Z', '9876500011', '9876500099', '9876543210', '::', 'Admin User', 'Bearer ', 'Email is required', 'Invalid credentials', 'Neha Verma', 'Not authenticated', 'Rahul Sharma', 'User', 'admin', 'admin123', 'admin@example.com', 'created_at', 'demo-token::', 'email', 'id', 'name', 'password', 'phone', 'role', 'token', 'user', 'user123', 'user@example.com', 'usr_admin_demo', 'usr_customer_demo', 'usr_vendor_demo', 'vendor', 'vendor123', 'vendor@example.com']

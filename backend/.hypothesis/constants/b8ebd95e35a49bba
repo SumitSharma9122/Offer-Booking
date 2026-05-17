@@ -1,0 +1,4 @@
+# file: C:\Users\Sumit\Offer Booking\backend\app\api\v1\bookings.py
+# hypothesis_version: 6.151.9
+
+[0.0, 1260.0, 7000.0, 8260.0, 100, 404, 2024, '/', '/my-bookings', '/verify-availability', '/{booking_id}', '/{booking_id}/cancel', '1', 'BK20240115001', 'Booking not found', 'Grand Palace Hotel', 'available', 'base_price', 'booking_1', 'booking_number', 'booking_type', 'cancellation_reason', 'cancelled_at', 'confirmed', 'created_at', 'data', 'discount_amount', 'end_date', 'guest_details', 'h1', 'hotel', 'id', 'item_id', 'item_name', 'paid', 'payment_status', 'service_1', 'service_id', 'special_requests', 'start_date', 'status', 'success', 'tax_amount', 'total_amount', 'updated_at', 'user_id']

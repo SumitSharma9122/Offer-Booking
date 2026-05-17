@@ -1,0 +1,4 @@
+# file: D:\Offer Booking\backend\app\api\v1\auth.py
+# hypothesis_version: 6.151.9
+
+[200, 400, 401, 403, 404, '/fcm-token', '/google', '/login', '/me', '/refresh', '/register', 'Bearer', 'FCM token updated', 'Invalid Google token', 'Invalid token', 'Not authenticated', 'User not found', 'WWW-Authenticate', 'access_token', 'aud', 'avatar_url', 'bearer', 'created_at', 'email', 'email_verified', 'fcm_token', 'hd', 'id', 'id_token', 'is_active', 'is_verified', 'message', 'name', 'phone', 'picture', 'refresh', 'refresh_token', 'role', 'sub', 'success', 'token_type', 'true', 'updated_at', 'user']

@@ -1,0 +1,4 @@
+# file: C:\Users\Sumit\Offer Booking\backend\app\api\v1\auth.py
+# hypothesis_version: 6.151.9
+
+[401, 404, '/login', '/me', '/refresh', '/register', 'Bearer', 'Invalid token', 'User not found', 'WWW-Authenticate', 'access_token', 'avatar_url', 'bearer', 'email', 'id', 'name', 'phone', 'refresh', 'refresh_token', 'role', 'sub', 'token_type', 'user']

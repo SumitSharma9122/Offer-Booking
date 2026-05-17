@@ -1,0 +1,4 @@
+# file: D:\Offer Booking\backend\app\api\v1\dashboard.py
+# hypothesis_version: 6.151.9
+
+[2500000.0, 150, 1000, 1250, '/categories', '/featured', '/offers', '/stats', '/trending', 'active_users', 'coaching', 'data', 'doctor', 'doctors', 'hotel', 'hotels', 'is_featured', 'libraries', 'library', 'pg', 'success', 'total_bookings', 'total_revenue', 'total_services', 'type']

@@ -1,0 +1,4 @@
+# file: D:\Offer Booking\backend\app\schemas\user.py
+# hypothesis_version: 6.151.9
+
+[100, '[A-Z]', '[^A-Za-z0-9]', '[a-z]', '\\d', 'bearer', 'password', 'user']

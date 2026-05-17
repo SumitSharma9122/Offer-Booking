@@ -1,0 +1,4 @@
+# file: D:\Offer Booking\backend\app\schemas\booking.py
+# hypothesis_version: 6.151.9
+
+['end_date', 'start_date']

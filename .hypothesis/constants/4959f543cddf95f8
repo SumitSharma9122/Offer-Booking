@@ -1,0 +1,4 @@
+# file: C:\Users\Sumit\Offer Booking\backend\app\api\v1\services.py
+# hypothesis_version: 6.151.9
+
+[100, 404, '/', '/featured', '/nearby', '/search', '/trending', '/{service_id}', '/{service_id}/rooms', '1', 'Service not found', 'city', 'data', 'description', 'id', 'is_featured', 'message', 'name', 'success', 'type']

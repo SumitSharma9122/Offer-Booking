@@ -1,0 +1,4 @@
+# file: C:\Users\Sumit\AppData\Roaming\Python\Python312\site-packages\sqlalchemy\dialects\mysql\expression.py
+# hypothesis_version: 6.151.9
+
+[', ', 'against', 'against is required', 'columns are required', 'in_boolean_mode', 'mysql_boolean_mode', 'mysql_match', 'with_query_expansion']

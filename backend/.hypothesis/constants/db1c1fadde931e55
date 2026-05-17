@@ -1,0 +1,4 @@
+# file: D:\Offer Booking\backend\app\services\booking_service.py
+# hypothesis_version: 6.151.9
+
+[0.0, 0.18, 5000.0, 400, 403, 404, 409, 500, '%y%m%d%H%M%S', ',', '-', '09:00', '10:00', '11:00', '12:00', '14:00', '15:00', '16:00', '17:00', 'Booking not found', 'Cancelled', 'INR', 'Service', '[^0-9.\\-]', 'amount', 'available', 'booking_number', 'booking_type', 'cancelled', 'confirmed', 'created_at', 'end_date', 'gateway', 'gateway_payment_id', 'guest_details', 'id', 'item_id', 'item_name', 'order_id', 'owner_id', 'paid', 'payment_id', 'payment_method', 'payment_status', 'pending', 'razorpay', 'service', 'service_id', 'signature', 'special_requests', 'start_date', 'status', 'time', 'total_amount', 'upi', 'user_id']

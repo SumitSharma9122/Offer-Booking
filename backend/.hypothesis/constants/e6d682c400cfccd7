@@ -1,0 +1,4 @@
+# file: D:\Offer Booking\backend\app\core\database.py
+# hypothesis_version: 6.151.9
+
+[503, 3600, '$2', 'Database unavailable', 'address', 'avatar_url', 'base_price', 'bio', 'booking_date', 'booking_number', 'bookings', 'cancellation_reason', 'cancelled_at', 'check_in', 'check_out', 'city', 'country', 'createdAt', 'created_at', 'date_of_birth', 'discount_amount', 'email_verified_at', 'end_date', 'fcm_token', 'gender', 'guest_details', 'guests', 'id', 'is_active', 'is_verified', 'item_id', 'item_name', 'last_login_at', 'location_lat', 'location_lng', 'name', 'notes', 'password', 'password_hash', 'phone_verified_at', 'pincode', 'provider', 'providerId', 'service_id', 'special_requests', 'start_date', 'state', 'tax_amount', 'updatedAt', 'updated_at', 'user_id', 'users']
