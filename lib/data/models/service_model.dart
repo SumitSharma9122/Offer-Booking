@@ -11,11 +11,25 @@ double _parseServicePrice(Map<String, dynamic> json) {
   return double.tryParse(match?.group(1) ?? '') ?? 0;
 }
 
+Map<String, dynamic> _sanitizeExtraFields(Map<String, dynamic> raw) {
+  final cleaned = <String, dynamic>{};
+  for (final entry in raw.entries) {
+    final key = entry.key.toLowerCase().trim();
+    if (key.contains('photo') ||
+        key.contains('image') ||
+        key.contains('gallery')) {
+      continue;
+    }
+    cleaned[entry.key] = entry.value;
+  }
+  return cleaned;
+}
+
 class ServiceModel {
   final String id;
   final String title;
   final String description;
-  final String category; // hotel, coaching, library, pg
+  final String category; // hotel, coaching, doctor, library, pg
   final double price;
   final String state;
   final String city;
@@ -76,10 +90,13 @@ class ServiceModel {
         reviewCount: json['review_count'] ?? json['total_reviews'] ?? 0,
         isApproved: json['is_approved'] ?? (json['status'] == 'approved'),
         isActive: json['is_active'] ?? true,
-        extraFields: Map<String, dynamic>.from(
-          json['extra_fields'] ?? json['extra_data'] ?? {},
+        extraFields: _sanitizeExtraFields(
+          Map<String, dynamic>.from(
+            json['extra_fields'] ?? json['extra_data'] ?? {},
+          ),
         ),
-        createdAt: DateTime.tryParse(json['created_at'] ?? '') ?? DateTime.now(),
+        createdAt:
+            DateTime.tryParse(json['created_at'] ?? '') ?? DateTime.now(),
       );
 
   Map<String, dynamic> toJson() => {

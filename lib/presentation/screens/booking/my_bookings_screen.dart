@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
+
 import '../../../core/theme/app_theme.dart';
 import '../../../data/models/booking_model.dart';
 import '../../../data/repositories/booking_repository.dart';
+import '../../widgets/empty_state_widget.dart';
 
 class MyBookingsScreen extends StatefulWidget {
   const MyBookingsScreen({super.key});
@@ -26,8 +28,15 @@ class _MyBookingsScreenState extends State<MyBookingsScreen>
   }
 
   @override
+  void dispose() {
+    _tab.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final repo = context.watch<BookingRepository>();
+
     return Scaffold(
       appBar: AppBar(
         title: const Text('My Bookings'),
@@ -47,9 +56,18 @@ class _MyBookingsScreenState extends State<MyBookingsScreen>
           : TabBarView(
               controller: _tab,
               children: [
-                _list(repo.bookings.where((b) => b.status == 'pending' || b.status == 'confirmed').toList()),
-                _list(repo.bookings.where((b) => b.status == 'completed').toList()),
-                _list(repo.bookings.where((b) => b.status == 'cancelled').toList()),
+                _list(
+                  repo.bookings
+                      .where((b) =>
+                          b.status == 'pending' || b.status == 'confirmed')
+                      .toList(),
+                ),
+                _list(repo.bookings
+                    .where((b) => b.status == 'completed')
+                    .toList()),
+                _list(repo.bookings
+                    .where((b) => b.status == 'cancelled')
+                    .toList()),
               ],
             ),
     );
@@ -57,89 +75,244 @@ class _MyBookingsScreenState extends State<MyBookingsScreen>
 
   Widget _list(List<BookingModel> items) {
     if (items.isEmpty) {
-      return Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(Icons.bookmark_border, size: 80, color: Colors.grey.shade400),
-            const SizedBox(height: 16),
-            const Text('No bookings yet', style: TextStyle(fontSize: 18)),
-          ],
-        ),
+      return const EmptyStateWidget(
+        icon: Icons.bookmark_border_rounded,
+        title: 'No bookings yet',
+        subtitle: 'You haven\'t made any bookings in this category.',
       );
     }
+
     return ListView.builder(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.fromLTRB(20, 16, 20, 120),
       itemCount: items.length,
       itemBuilder: (_, i) => _bookingCard(items[i]),
     );
   }
 
-  Widget _bookingCard(BookingModel b) {
-    final df = DateFormat('dd MMM yyyy');
-    Color statusColor = b.status == 'confirmed'
+  Widget _bookingCard(BookingModel booking) {
+    final dateFormat = DateFormat('dd MMM yyyy');
+    final Color statusColor = booking.status == 'confirmed'
         ? AppTheme.success
-        : b.status == 'pending'
+        : booking.status == 'pending'
             ? Colors.orange
-            : b.status == 'cancelled'
-                ? Colors.red
+            : booking.status == 'cancelled'
+                ? AppTheme.error
                 : Colors.grey;
 
     return Card(
-      margin: const EdgeInsets.only(bottom: 12),
+      margin: const EdgeInsets.only(bottom: 14),
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(18),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(children: [
-              Expanded(
-                child: Text(b.serviceTitle,
-                    style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-              ),
+            // Section title
+            const Text('BOOKED WITH',
+                style: TextStyle(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w800,
+                    color: AppTheme.primary,
+                    letterSpacing: 0.5)),
+            const SizedBox(height: 8),
+
+            Row(
+              children: [
+                Container(
+                  width: 40,
+                  height: 40,
+                  decoration: BoxDecoration(
+                    color: AppTheme.accent.withOpacity(0.1),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: const Icon(Icons.store_rounded,
+                      color: AppTheme.primary, size: 20),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        booking.serviceTitle,
+                        style: const TextStyle(
+                            fontWeight: FontWeight.w800, fontSize: 16),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      Text(
+                        booking.bookingType.toUpperCase(),
+                        style: const TextStyle(
+                            color: AppTheme.textMuted,
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600),
+                      ),
+                    ],
+                  ),
+                ),
+                Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                  decoration: BoxDecoration(
+                    color: statusColor.withOpacity(0.12),
+                    borderRadius: BorderRadius.circular(999),
+                  ),
+                  child: Text(
+                    booking.status.toUpperCase(),
+                    style: TextStyle(
+                      color: statusColor,
+                      fontSize: 10,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 14),
+            const Divider(height: 1),
+            const SizedBox(height: 14),
+
+            // Details Grid
+            Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Icon(Icons.numbers_rounded,
+                              size: 14, color: Colors.grey.shade600),
+                          const SizedBox(width: 6),
+                          const Text('Booking ID',
+                              style: TextStyle(
+                                  color: AppTheme.textMuted,
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w600)),
+                        ],
+                      ),
+                      const SizedBox(height: 4),
+                      Text(booking.id,
+                          style: const TextStyle(
+                              fontWeight: FontWeight.w800, fontSize: 14)),
+                    ],
+                  ),
+                ),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Icon(Icons.calendar_month_rounded,
+                              size: 14, color: Colors.grey.shade600),
+                          const SizedBox(width: 6),
+                          const Text('Date',
+                              style: TextStyle(
+                                  color: AppTheme.textMuted,
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w600)),
+                        ],
+                      ),
+                      const SizedBox(height: 4),
+                      Text(dateFormat.format(booking.checkIn),
+                          style: const TextStyle(
+                              fontWeight: FontWeight.w800, fontSize: 14)),
+                    ],
+                  ),
+                ),
+                if (booking.slotTime.isNotEmpty)
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Icon(Icons.access_time_rounded,
+                                size: 14, color: Colors.grey.shade600),
+                            const SizedBox(width: 6),
+                            const Text('Slot',
+                                style: TextStyle(
+                                    color: AppTheme.textMuted,
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.w600)),
+                          ],
+                        ),
+                        const SizedBox(height: 4),
+                        Text(booking.slotTime,
+                            style: const TextStyle(
+                                fontWeight: FontWeight.w800, fontSize: 14)),
+                      ],
+                    ),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 14),
+            const SizedBox(height: 8),
+            Row(
+              children: [
+                Icon(Icons.payment_rounded,
+                    size: 14, color: Colors.grey.shade600),
+                const SizedBox(width: 6),
+                Text(
+                  'Amount: Rs ${booking.amount.toStringAsFixed(0)} (${booking.paymentStatus.toUpperCase()})',
+                  style: TextStyle(
+                      color: Colors.grey.shade700,
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600),
+                ),
+              ],
+            ),
+            if (booking.notes.isNotEmpty) ...[
+              const SizedBox(height: 12),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: statusColor.withOpacity(0.15),
+                  color: AppTheme.surface,
                   borderRadius: BorderRadius.circular(12),
                 ),
-                child: Text(b.status.toUpperCase(),
-                    style: TextStyle(color: statusColor, fontSize: 10, fontWeight: FontWeight.bold)),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Icon(Icons.notes_rounded,
+                        size: 16, color: AppTheme.textMuted),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        booking.notes,
+                        style: const TextStyle(
+                            color: AppTheme.textMuted,
+                            fontSize: 13,
+                            height: 1.4),
+                      ),
+                    ),
+                  ],
+                ),
               ),
-            ]),
-            const SizedBox(height: 12),
-            Row(children: [
-              Icon(Icons.calendar_today, size: 14, color: Colors.grey.shade600),
-              const SizedBox(width: 6),
-              Text('${df.format(b.checkIn)}${b.checkOut != null ? ' - ${df.format(b.checkOut!)}' : ''}',
-                  style: TextStyle(color: Colors.grey.shade700, fontSize: 13)),
-            ]),
-            const SizedBox(height: 8),
-            Row(children: [
-              Icon(Icons.payment, size: 14, color: Colors.grey.shade600),
-              const SizedBox(width: 6),
-              Text('₹${b.amount.toStringAsFixed(0)} • ${b.paymentStatus}',
-                  style: TextStyle(color: Colors.grey.shade700, fontSize: 13)),
-            ]),
-            if (b.status == 'pending' || b.status == 'confirmed') ...[
-              const SizedBox(height: 12),
-              Row(children: [
-                Expanded(
-                  child: OutlinedButton(
-                    onPressed: () {
-                      context.read<BookingRepository>().cancelBooking(b.id);
-                    },
-                    child: const Text('Cancel'),
+            ],
+            if (booking.status == 'pending' ||
+                booking.status == 'confirmed') ...[
+              const SizedBox(height: 14),
+              Row(
+                children: [
+                  Expanded(
+                    child: OutlinedButton(
+                      onPressed: () {
+                        context
+                            .read<BookingRepository>()
+                            .cancelBooking(booking.id);
+                      },
+                      child: const Text('Cancel'),
+                    ),
                   ),
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: ElevatedButton(
-                    onPressed: () {},
-                    child: const Text('View Details'),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: ElevatedButton(
+                      onPressed: () {},
+                      child: const Text('View Details'),
+                    ),
                   ),
-                ),
-              ]),
+                ],
+              ),
             ],
           ],
         ),

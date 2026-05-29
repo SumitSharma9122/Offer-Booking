@@ -35,7 +35,7 @@ class ApiClient {
 
   Future<String?> getToken() async {
     final prefs = await SharedPreferences.getInstance();
-    return prefs.getString(AuthRepository.authTokenPreferenceKey);
+    return prefs.getString('auth_token');
   }
 
   Future<Response<dynamic>> get(

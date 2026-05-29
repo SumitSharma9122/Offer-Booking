@@ -1,0 +1,26 @@
+﻿Running Gradle task 'assembleDebug'...                          
+flutter : e: Language version 1.4 is no longer supported; please, use version 1.8 or greater.
+At line:1 char:25
++ cd "d:\Offer Booking" ; flutter build apk --debug 2>&1 | Out-File -Fi ...
++                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (e: Language ver...1.8 or greater.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':sentry_flutter:compileDebugKotlin'.
+> A failure occurred while executing 
+org.jetbrains.kotlin.compilerRunner.GradleCompilerRunnerWithWorkers$GradleKotlinCompilerWorkAction
+   > Compilation error. See log for more details
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 20s
+Running Gradle task 'assembleDebug'...                             20.5s
+Gradle task assembleDebug failed with exit code 1

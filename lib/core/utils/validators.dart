@@ -27,7 +27,19 @@ class Validators {
   }
 
   static String? password(String? v) {
-    if (v == null || v.length < 6) return 'Minimum 6 characters';
+    if (v == null || v.isEmpty) return 'Password required';
+    if (v.length < 8) return 'Minimum 8 characters';
+    if (!RegExp(r'[A-Z]').hasMatch(v)) return 'Add 1 uppercase letter';
+    if (!RegExp(r'[a-z]').hasMatch(v)) return 'Add 1 lowercase letter';
+    if (!RegExp(r'\d').hasMatch(v)) return 'Add 1 number';
+    if (!RegExp(r'[!@#\$%^&*(),.?":{}|<>_\-\\/\[\]=+]').hasMatch(v)) {
+      return 'Add 1 special character';
+    }
+    return null;
+  }
+
+  static String? loginPassword(String? v) {
+    if (v == null || v.isEmpty) return 'Password required';
     return null;
   }
 }

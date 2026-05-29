@@ -911,6 +911,45 @@ def cancel_booking(booking_id: str, reason: str) -> Optional[dict[str, Any]]:
     return _clone(booking)
 
 
+def owner_update_booking_status(
+    booking_id: str,
+    *,
+    status: str,
+    actor_id: str,
+) -> Optional[dict[str, Any]]:
+    booking = _bookings.get(booking_id)
+    if booking is None:
+        return None
+
+    service = _services.get(booking.get("service_id"))
+    if service is None:
+        return None
+
+    actor = _users.get(actor_id)
+    actor_role = (actor or {}).get("role", "user")
+    if actor_role != "admin" and service.get("owner_id") != actor_id:
+        return None
+
+    booking["status"] = status
+    booking["updated_at"] = _utcnow()
+    if status == "cancelled":
+        booking["cancelled_at"] = booking["updated_at"]
+        booking["cancellation_reason"] = "Cancelled by owner"
+
+    create_notification(
+        booking["user_id"],
+        title="Booking status updated",
+        body=f'{booking["item_name"]} request is now {status}.',
+        notification_type="booking",
+        data={
+            "booking_id": booking["id"],
+            "service_id": booking.get("service_id"),
+            "status": status,
+        },
+    )
+    return _clone(booking)
+
+
 def process_payment(booking_id: str, payment_data: dict[str, Any]) -> Optional[dict[str, Any]]:
     booking = _bookings.get(booking_id)
     if booking is None:

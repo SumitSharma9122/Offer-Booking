@@ -2,10 +2,14 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
 import '../../../core/theme/app_theme.dart';
 import '../../../data/repositories/auth_repository.dart';
+import '../../admin/admin_panel_screen.dart';
+import '../../widgets/fade_page_route.dart';
 import '../home/main_navigation.dart';
 import 'login_screen.dart';
+import 'onboarding_screen.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -16,9 +20,9 @@ class SplashScreen extends StatefulWidget {
 
 class _SplashScreenState extends State<SplashScreen>
     with SingleTickerProviderStateMixin {
-  late AnimationController _controller;
-  late Animation<double> _scaleAnim;
-  late Animation<double> _fadeAnim;
+  late final AnimationController _controller;
+  late final Animation<double> _scaleAnim;
+  late final Animation<double> _fadeAnim;
   Timer? _navigationTimer;
 
   @override
@@ -26,12 +30,12 @@ class _SplashScreenState extends State<SplashScreen>
     super.initState();
     _controller = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 1500),
+      duration: const Duration(milliseconds: 1400),
     );
-    _scaleAnim = Tween<double>(begin: 0.5, end: 1.0).animate(
-      CurvedAnimation(parent: _controller, curve: Curves.elasticOut),
+    _scaleAnim = Tween<double>(begin: 0.88, end: 1).animate(
+      CurvedAnimation(parent: _controller, curve: Curves.easeOutBack),
     );
-    _fadeAnim = Tween<double>(begin: 0.0, end: 1.0).animate(_controller);
+    _fadeAnim = Tween<double>(begin: 0.2, end: 1).animate(_controller);
     _controller.forward();
     _init();
   }
@@ -43,12 +47,21 @@ class _SplashScreenState extends State<SplashScreen>
 
     _navigationTimer = Timer(const Duration(seconds: 2), () {
       if (!mounted) return;
+      final Widget nextScreen;
+
+      if (!auth.hasSeenOnboarding) {
+        nextScreen = const OnboardingScreen();
+      } else if (!auth.isLoggedIn) {
+        nextScreen = const LoginScreen();
+      } else if (auth.isAdmin) {
+        nextScreen = const AdminPanelScreen();
+      } else {
+        nextScreen = const MainNavigation();
+      }
+
       Navigator.pushReplacement(
         context,
-        MaterialPageRoute(
-          builder: (_) =>
-              auth.isLoggedIn ? const MainNavigation() : const LoginScreen(),
-        ),
+        FadePageRoute(page: nextScreen),
       );
     });
   }
@@ -64,13 +77,7 @@ class _SplashScreenState extends State<SplashScreen>
   Widget build(BuildContext context) {
     return Scaffold(
       body: Container(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [AppTheme.primary, AppTheme.secondary],
-          ),
-        ),
+        decoration: const BoxDecoration(gradient: AppTheme.heroGradient),
         child: Center(
           child: AnimatedBuilder(
             animation: _controller,
@@ -82,45 +89,38 @@ class _SplashScreenState extends State<SplashScreen>
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Container(
-                      width: 120,
-                      height: 120,
+                      width: 122,
+                      height: 122,
                       decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(30),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withOpacity(0.2),
-                            blurRadius: 30,
-                            offset: const Offset(0, 10),
-                          ),
-                        ],
+                        color: Colors.white.withOpacity(0.12),
+                        borderRadius: BorderRadius.circular(34),
+                        border:
+                            Border.all(color: Colors.white.withOpacity(0.16)),
                       ),
-                      child: const Icon(Icons.hub_rounded,
-                          size: 70, color: AppTheme.primary),
+                      child: const Icon(
+                        Icons.workspace_premium_rounded,
+                        size: 56,
+                        color: Colors.white,
+                      ),
                     ),
-                    const SizedBox(height: 24),
+                    const SizedBox(height: 26),
                     const Text(
                       'ServiceHub',
                       style: TextStyle(
                         color: Colors.white,
-                        fontSize: 32,
-                        fontWeight: FontWeight.bold,
-                        letterSpacing: 1.5,
+                        fontSize: 34,
+                        fontWeight: FontWeight.w800,
                       ),
                     ),
                     const SizedBox(height: 8),
-                    Text(
-                      'Book. Stay. Learn.',
-                      style: TextStyle(
-                        color: Colors.white.withOpacity(0.9),
-                        fontSize: 14,
-                        letterSpacing: 4,
-                      ),
+                    const Text(
+                      'Premium booking and posting experience',
+                      style: TextStyle(color: Colors.white70, fontSize: 14),
                     ),
-                    const SizedBox(height: 48),
+                    const SizedBox(height: 36),
                     const SizedBox(
-                      width: 30,
-                      height: 30,
+                      width: 28,
+                      height: 28,
                       child: CircularProgressIndicator(
                         color: Colors.white,
                         strokeWidth: 2,

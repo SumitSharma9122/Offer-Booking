@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
+import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/validators.dart';
 import '../../../data/repositories/auth_repository.dart';
 import '../home/main_navigation.dart';
@@ -19,6 +21,15 @@ class _RegisterScreenState extends State<RegisterScreen> {
   final _pass = TextEditingController();
   String _role = 'user';
 
+  @override
+  void dispose() {
+    _name.dispose();
+    _email.dispose();
+    _phone.dispose();
+    _pass.dispose();
+    super.dispose();
+  }
+
   Future<void> _submit() async {
     if (!_formKey.currentState!.validate()) return;
     final auth = context.read<AuthRepository>();
@@ -36,107 +47,174 @@ class _RegisterScreenState extends State<RegisterScreen> {
         MaterialPageRoute(builder: (_) => const MainNavigation()),
         (_) => false,
       );
+      return;
     }
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          auth.lastError ?? 'Registration failed. Please try again.',
+        ),
+        backgroundColor: AppTheme.error,
+      ),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
+    final auth = context.watch<AuthRepository>();
+
     return Scaffold(
       appBar: AppBar(title: const Text('Create Account')),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(24),
-        child: Form(
-          key: _formKey,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const Text('Join ServiceHub 🚀',
-                  style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
-              const SizedBox(height: 24),
-              TextFormField(
-                controller: _name,
-                validator: (v) => Validators.required(v, 'Name'),
-                decoration: const InputDecoration(
-                  labelText: 'Full Name',
-                  prefixIcon: Icon(Icons.person_outline),
+        padding: const EdgeInsets.all(20),
+        child: Container(
+          padding: const EdgeInsets.all(22),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(30),
+            border: Border.all(color: AppTheme.stroke),
+          ),
+          child: Form(
+            key: _formKey,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text(
+                  'Build your premium profile',
+                  style: TextStyle(fontSize: 26, fontWeight: FontWeight.w800),
                 ),
-              ),
-              const SizedBox(height: 16),
-              TextFormField(
-                controller: _email,
-                keyboardType: TextInputType.emailAddress,
-                validator: Validators.email,
-                decoration: const InputDecoration(
-                  labelText: 'Email',
-                  prefixIcon: Icon(Icons.email_outlined),
+                const SizedBox(height: 6),
+                const Text(
+                  'Register as a customer or vendor with stronger account security.',
+                  style: TextStyle(color: AppTheme.textMuted),
                 ),
-              ),
-              const SizedBox(height: 16),
-              TextFormField(
-                controller: _phone,
-                keyboardType: TextInputType.phone,
-                validator: Validators.phone,
-                decoration: const InputDecoration(
-                  labelText: 'Phone',
-                  prefixIcon: Icon(Icons.phone_outlined),
+                const SizedBox(height: 22),
+                TextFormField(
+                  controller: _name,
+                  validator: (value) => Validators.required(value, 'Name'),
+                  decoration: const InputDecoration(
+                    labelText: 'Full name',
+                    prefixIcon: Icon(Icons.person_outline_rounded),
+                  ),
                 ),
-              ),
-              const SizedBox(height: 16),
-              TextFormField(
-                controller: _pass,
-                obscureText: true,
-                validator: Validators.password,
-                decoration: const InputDecoration(
-                  labelText: 'Password',
-                  prefixIcon: Icon(Icons.lock_outline),
+                const SizedBox(height: 16),
+                TextFormField(
+                  controller: _email,
+                  keyboardType: TextInputType.emailAddress,
+                  validator: Validators.email,
+                  decoration: const InputDecoration(
+                    labelText: 'Email',
+                    prefixIcon: Icon(Icons.mail_outline_rounded),
+                  ),
                 ),
-              ),
-              const SizedBox(height: 24),
-              const Text('I am a:', style: TextStyle(fontWeight: FontWeight.w600)),
-              const SizedBox(height: 8),
-              Row(children: [
-                Expanded(child: _roleChip('user', 'Customer', Icons.person)),
-                const SizedBox(width: 12),
-                Expanded(child: _roleChip('vendor', 'Vendor', Icons.store)),
-              ]),
-              const SizedBox(height: 32),
-              SizedBox(
-                width: double.infinity,
-                height: 54,
-                child: ElevatedButton(
-                  onPressed: _submit,
-                  child: const Text('CREATE ACCOUNT'),
+                const SizedBox(height: 16),
+                TextFormField(
+                  controller: _phone,
+                  keyboardType: TextInputType.phone,
+                  validator: Validators.phone,
+                  decoration: const InputDecoration(
+                    labelText: 'Phone',
+                    prefixIcon: Icon(Icons.call_outlined),
+                  ),
                 ),
-              ),
-            ],
+                const SizedBox(height: 16),
+                TextFormField(
+                  controller: _pass,
+                  obscureText: true,
+                  validator: Validators.password,
+                  decoration: const InputDecoration(
+                    labelText: 'Password',
+                    prefixIcon: Icon(Icons.lock_outline_rounded),
+                  ),
+                ),
+                const SizedBox(height: 10),
+                const Text(
+                  'Password must include uppercase, lowercase, number and special character.',
+                  style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
+                ),
+                const SizedBox(height: 22),
+                const Text(
+                  'Choose account type',
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
+                ),
+                const SizedBox(height: 10),
+                Row(
+                  children: [
+                    Expanded(
+                      child: _roleCard(
+                        label: 'Customer',
+                        value: 'user',
+                        icon: Icons.person_rounded,
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: _roleCard(
+                        label: 'Vendor',
+                        value: 'vendor',
+                        icon: Icons.storefront_rounded,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 28),
+                SizedBox(
+                  width: double.infinity,
+                  child: ElevatedButton(
+                    onPressed: auth.isLoading ? null : _submit,
+                    child: auth.isLoading
+                        ? const SizedBox(
+                            width: 20,
+                            height: 20,
+                            child: CircularProgressIndicator(
+                              color: Colors.white,
+                              strokeWidth: 2,
+                            ),
+                          )
+                        : const Text('Create Account'),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),
     );
   }
 
-  Widget _roleChip(String value, String label, IconData icon) {
+  Widget _roleCard({
+    required String label,
+    required String value,
+    required IconData icon,
+  }) {
     final selected = _role == value;
     return GestureDetector(
       onTap: () => setState(() => _role = value),
-      child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 16),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 220),
+        padding: const EdgeInsets.symmetric(vertical: 18),
         decoration: BoxDecoration(
-          color: selected ? Theme.of(context).primaryColor : Colors.grey.shade100,
-          borderRadius: BorderRadius.circular(12),
+          gradient: selected ? AppTheme.heroGradient : null,
+          color: selected ? null : AppTheme.surface,
+          borderRadius: BorderRadius.circular(24),
           border: Border.all(
-            color: selected ? Theme.of(context).primaryColor : Colors.grey.shade300,
-            width: 2,
+            color: selected ? Colors.transparent : AppTheme.stroke,
           ),
         ),
-        child: Column(children: [
-          Icon(icon, color: selected ? Colors.white : Colors.black54, size: 28),
-          const SizedBox(height: 6),
-          Text(label,
+        child: Column(
+          children: [
+            Icon(icon,
+                color: selected ? Colors.white : AppTheme.primary, size: 30),
+            const SizedBox(height: 8),
+            Text(
+              label,
               style: TextStyle(
-                  color: selected ? Colors.white : Colors.black87,
-                  fontWeight: FontWeight.w600)),
-        ]),
+                color: selected ? Colors.white : AppTheme.textPrimary,
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

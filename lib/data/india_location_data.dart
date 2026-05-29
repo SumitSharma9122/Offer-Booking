@@ -2,7 +2,13 @@ import 'package:latlong2/latlong.dart';
 
 class IndiaLocationData {
   static const Map<String, List<String>> statesAndCities = {
-    'Andhra Pradesh': ['Visakhapatnam', 'Vijayawada', 'Guntur', 'Tirupati', 'Nellore'],
+    'Andhra Pradesh': [
+      'Visakhapatnam',
+      'Vijayawada',
+      'Guntur',
+      'Tirupati',
+      'Nellore'
+    ],
     'Arunachal Pradesh': ['Itanagar', 'Naharlagun', 'Pasighat'],
     'Assam': ['Guwahati', 'Silchar', 'Dibrugarh', 'Jorhat'],
     'Bihar': ['Patna', 'Gaya', 'Bhagalpur', 'Muzaffarpur', 'Darbhanga'],
@@ -24,10 +30,23 @@ class IndiaLocationData {
     'Punjab': ['Ludhiana', 'Amritsar', 'Jalandhar', 'Patiala', 'Mohali'],
     'Rajasthan': ['Jaipur', 'Udaipur', 'Jodhpur', 'Kota', 'Ajmer'],
     'Sikkim': ['Gangtok', 'Namchi'],
-    'Tamil Nadu': ['Chennai', 'Coimbatore', 'Madurai', 'Tiruchirappalli', 'Salem'],
+    'Tamil Nadu': [
+      'Chennai',
+      'Coimbatore',
+      'Madurai',
+      'Tiruchirappalli',
+      'Salem'
+    ],
     'Telangana': ['Hyderabad', 'Warangal', 'Nizamabad', 'Karimnagar'],
     'Tripura': ['Agartala', 'Udaipur'],
-    'Uttar Pradesh': ['Lucknow', 'Kanpur', 'Agra', 'Varanasi', 'Noida', 'Ghaziabad'],
+    'Uttar Pradesh': [
+      'Lucknow',
+      'Kanpur',
+      'Agra',
+      'Varanasi',
+      'Noida',
+      'Ghaziabad'
+    ],
     'Uttarakhand': ['Dehradun', 'Haridwar', 'Nainital', 'Rishikesh'],
     'West Bengal': ['Kolkata', 'Howrah', 'Durgapur', 'Siliguri', 'Asansol'],
     'Delhi': ['New Delhi', 'Dwarka', 'Rohini', 'Saket'],
@@ -55,5 +74,6 @@ class IndiaLocationData {
 
   static List<String> get allStates => statesAndCities.keys.toList()..sort();
   static List<String> citiesOf(String state) => statesAndCities[state] ?? [];
-  static LatLng coordOf(String city) => cityCoordinates[city] ?? const LatLng(20.5937, 78.9629);
+  static LatLng coordOf(String city) =>
+      cityCoordinates[city] ?? const LatLng(20.5937, 78.9629);
 }

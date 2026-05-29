@@ -1,6 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:shimmer/shimmer.dart';
+
 import '../../core/theme/app_theme.dart';
 import '../../data/models/service_model.dart';
 
@@ -18,6 +19,8 @@ class ServiceCard extends StatelessWidget {
         return AppTheme.coachingColor;
       case 'library':
         return AppTheme.libraryColor;
+      case 'doctor':
+        return const Color(0xFF2B7A78);
       case 'pg':
         return AppTheme.pgColor;
       default:
@@ -30,7 +33,9 @@ class ServiceCard extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Card(
+        elevation: 0,
         clipBehavior: Clip.antiAlias,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -42,85 +47,103 @@ class ServiceCard extends StatelessWidget {
                     imageUrl: service.images.isNotEmpty
                         ? service.images.first
                         : 'https://picsum.photos/400/250',
-                    height: 180,
+                    height: 190,
                     width: double.infinity,
                     fit: BoxFit.cover,
                     placeholder: (_, __) => Shimmer.fromColors(
                       baseColor: Colors.grey.shade300,
                       highlightColor: Colors.grey.shade100,
-                      child: Container(height: 180, color: Colors.white),
+                      child: Container(height: 190, color: Colors.white),
                     ),
                     errorWidget: (_, __, ___) => Container(
-                      height: 180,
+                      height: 190,
                       color: Colors.grey.shade300,
-                      child: const Icon(Icons.broken_image, size: 40),
+                      child: const Icon(Icons.broken_image_outlined, size: 40),
                     ),
                   ),
                 ),
                 Positioned(
-                  top: 12,
-                  left: 12,
+                  top: 14,
+                  left: 14,
                   child: Container(
                     padding:
-                        const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                        const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                     decoration: BoxDecoration(
                       color: _catColor(),
-                      borderRadius: BorderRadius.circular(20),
+                      borderRadius: BorderRadius.circular(999),
                     ),
                     child: Text(
                       service.category.toUpperCase(),
                       style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 10,
-                          fontWeight: FontWeight.bold),
+                        color: Colors.white,
+                        fontSize: 10,
+                        fontWeight: FontWeight.w800,
+                      ),
                     ),
                   ),
                 ),
                 Positioned(
-                  top: 12,
-                  right: 12,
+                  top: 14,
+                  right: 14,
                   child: Container(
                     padding:
-                        const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                        const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                     decoration: BoxDecoration(
-                      color: Colors.black54,
-                      borderRadius: BorderRadius.circular(20),
+                      color: Colors.black.withOpacity(0.55),
+                      borderRadius: BorderRadius.circular(999),
                     ),
-                    child: Row(children: [
-                      const Icon(Icons.star, color: Colors.amber, size: 14),
-                      const SizedBox(width: 4),
-                      Text('${service.rating}',
+                    child: Row(
+                      children: [
+                        const Icon(Icons.star_rounded,
+                            color: Colors.amber, size: 14),
+                        const SizedBox(width: 4),
+                        Text(
+                          '${service.rating}',
                           style: const TextStyle(
-                              color: Colors.white, fontSize: 12)),
-                    ]),
+                            color: Colors.white,
+                            fontSize: 12,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ],
             ),
             Padding(
-              padding: const EdgeInsets.all(14),
+              padding: const EdgeInsets.all(16),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(service.title,
-                      style: const TextStyle(
-                          fontSize: 16, fontWeight: FontWeight.bold),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis),
-                  const SizedBox(height: 4),
-                  Row(children: [
-                    Icon(Icons.location_on,
-                        size: 14, color: Colors.grey.shade600),
-                    const SizedBox(width: 4),
-                    Expanded(
-                      child: Text('${service.city}, ${service.state}',
-                          style: TextStyle(
-                              color: Colors.grey.shade600, fontSize: 12),
+                  Text(
+                    service.title,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                        fontSize: 17, fontWeight: FontWeight.w800),
+                  ),
+                  const SizedBox(height: 6),
+                  Row(
+                    children: [
+                      Icon(Icons.location_on_rounded,
+                          size: 16, color: Colors.grey.shade600),
+                      const SizedBox(width: 4),
+                      Expanded(
+                        child: Text(
+                          '${service.city}, ${service.state}',
                           maxLines: 1,
-                          overflow: TextOverflow.ellipsis),
-                    ),
-                  ]),
-                  const SizedBox(height: 10),
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            color: AppTheme.textMuted,
+                            fontSize: 13,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -128,23 +151,32 @@ class ServiceCard extends StatelessWidget {
                         text: TextSpan(
                           children: [
                             TextSpan(
-                              text: '₹${service.price.toStringAsFixed(0)}',
+                              text: 'Rs ${service.price.toStringAsFixed(0)}',
                               style: TextStyle(
-                                  fontSize: 18,
-                                  fontWeight: FontWeight.bold,
-                                  color: _catColor()),
+                                color: _catColor(),
+                                fontSize: 19,
+                                fontWeight: FontWeight.w800,
+                              ),
                             ),
                             const TextSpan(
-                              text: '  /night',
+                              text: '  starting',
                               style: TextStyle(
-                                  color: Colors.grey, fontSize: 12),
+                                color: AppTheme.textMuted,
+                                fontSize: 12,
+                                fontWeight: FontWeight.w600,
+                              ),
                             ),
                           ],
                         ),
                       ),
-                      Text('${service.reviewCount} reviews',
-                          style: TextStyle(
-                              fontSize: 11, color: Colors.grey.shade500)),
+                      Text(
+                        '${service.reviewCount} reviews',
+                        style: const TextStyle(
+                          color: AppTheme.textMuted,
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
                     ],
                   ),
                 ],

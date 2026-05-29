@@ -11,6 +11,9 @@ class BookingModel {
   final double amount;
   final String status; // pending, confirmed, cancelled, completed
   final String paymentStatus;
+  final String slotTime;
+  final String notes;
+  final String bookingType;
 
   BookingModel({
     required this.id,
@@ -25,6 +28,9 @@ class BookingModel {
     required this.amount,
     this.status = 'pending',
     this.paymentStatus = 'pending',
+    this.slotTime = '',
+    this.notes = '',
+    this.bookingType = 'service',
   });
 
   factory BookingModel.fromJson(Map<String, dynamic> j) => BookingModel(
@@ -37,9 +43,8 @@ class BookingModel {
         bookingDate:
             DateTime.tryParse(j['booking_date'] ?? j['created_at'] ?? '') ??
                 DateTime.now(),
-        checkIn:
-            DateTime.tryParse(j['check_in'] ?? j['start_date'] ?? '') ??
-                DateTime.now(),
+        checkIn: DateTime.tryParse(j['check_in'] ?? j['start_date'] ?? '') ??
+            DateTime.now(),
         checkOut: j['check_out'] != null
             ? DateTime.tryParse(j['check_out'])
             : j['end_date'] != null
@@ -48,6 +53,9 @@ class BookingModel {
         amount: (j['amount'] ?? j['total_amount'] ?? 0).toDouble(),
         status: j['status'] ?? 'pending',
         paymentStatus: j['payment_status'] ?? 'pending',
+        slotTime: (j['slot_time'] ?? j['time_slot'] ?? '').toString(),
+        notes: (j['notes'] ?? j['symptoms'] ?? '').toString(),
+        bookingType: (j['booking_type'] ?? 'service').toString(),
       );
 
   Map<String, dynamic> toJson() => {
@@ -63,5 +71,8 @@ class BookingModel {
         'amount': amount,
         'status': status,
         'payment_status': paymentStatus,
+        'slot_time': slotTime,
+        'notes': notes,
+        'booking_type': bookingType,
       };
 }

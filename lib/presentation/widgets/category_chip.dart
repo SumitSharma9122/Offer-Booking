@@ -27,23 +27,24 @@ class CategoryChip extends StatelessWidget {
         );
       },
       child: Container(
-        width: 85,
+        width: 94,
         margin: const EdgeInsets.only(right: 12),
         child: Column(
           children: [
             Container(
-              width: 64,
-              height: 64,
+              width: 72,
+              height: 72,
               decoration: BoxDecoration(
                 color: color.withOpacity(0.15),
-                borderRadius: BorderRadius.circular(20),
+                borderRadius: BorderRadius.circular(24),
+                border: Border.all(color: color.withOpacity(0.12)),
               ),
               child: Icon(icon, color: color, size: 32),
             ),
             const SizedBox(height: 8),
             Text(label,
-                style: const TextStyle(
-                    fontSize: 12, fontWeight: FontWeight.w600),
+                style:
+                    const TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
                 textAlign: TextAlign.center),
           ],
         ),

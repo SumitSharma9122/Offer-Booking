@@ -5,22 +5,26 @@ import 'package:sentry_flutter/sentry_flutter.dart';
 
 import 'core/config/sentry_runtime_options.dart';
 import 'core/theme/app_theme.dart';
+import 'core/theme/theme_provider.dart';
 import 'data/repositories/auth_repository.dart';
-import 'data/repositories/service_repository.dart';
 import 'data/repositories/booking_repository.dart';
+import 'data/repositories/favorites_repository.dart';
+import 'data/repositories/management_repository.dart';
+import 'data/repositories/notification_repository.dart';
+import 'data/repositories/service_repository.dart';
 import 'presentation/screens/auth/splash_screen.dart';
 
 Future<void> main() async {
-  WidgetsFlutterBinding.ensureInitialized();
-  
-  SystemChrome.setPreferredOrientations([
-    DeviceOrientation.portraitUp,
-    DeviceOrientation.portraitDown,
-  ]);
-
   await SentryFlutter.init(
     sentryRuntimeOptions,
-    appRunner: () => runApp(const ServiceHubApp()),
+    appRunner: () async {
+      WidgetsFlutterBinding.ensureInitialized();
+      await SystemChrome.setPreferredOrientations([
+        DeviceOrientation.portraitUp,
+        DeviceOrientation.portraitDown,
+      ]);
+      runApp(const ServiceHubApp());
+    },
   );
 }
 
@@ -34,7 +38,10 @@ class ServiceHubApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => AuthRepository()),
         ChangeNotifierProvider(create: (_) => ServiceRepository()),
         ChangeNotifierProvider(create: (_) => BookingRepository()),
+        ChangeNotifierProvider(create: (_) => ManagementRepository()),
+        ChangeNotifierProvider(create: (_) => NotificationRepository()),
         ChangeNotifierProvider(create: (_) => ThemeNotifier()),
+        ChangeNotifierProvider(create: (_) => FavoritesRepository()),
       ],
       child: Consumer<ThemeNotifier>(
         builder: (context, themeNotifier, _) {
@@ -49,15 +56,5 @@ class ServiceHubApp extends StatelessWidget {
         },
       ),
     );
-  }
-}
-
-class ThemeNotifier extends ChangeNotifier {
-  ThemeMode _themeMode = ThemeMode.system;
-  ThemeMode get themeMode => _themeMode;
-
-  void toggleTheme() {
-    _themeMode = _themeMode == ThemeMode.dark ? ThemeMode.light : ThemeMode.dark;
-    notifyListeners();
   }
 }
